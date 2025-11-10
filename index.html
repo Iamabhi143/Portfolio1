@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Sharma - Cloud Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+<style>
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Roboto',sans-serif;}
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color:#e0e0e0;
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+
+/* Header */
+header {
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:rgba(10,10,15,0.6);
+  backdrop-filter: blur(8px);
+}
+header h1 {color:#00bfff; font-size:24px;}
+nav a {
+  color:#e0e0e0;
+  text-decoration:none;
+  margin-left:20px;
+  font-weight:500;
+  transition:0.3s;
+}
+nav a:hover {color:#00bfff;}
+
+/* Sections */
+section {
+  min-height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:40px 20px;
+  position:relative;
+}
+.intro {text-align:center;}
+.intro h2 {font-size:38px; margin-bottom:15px; color:#00bfff;}
+.intro p {
+  font-size:18px;
+  max-width:700px;
+  margin:0 auto 25px;
+  line-height:1.6;
+  animation:slideUp 1s ease forwards;
+  opacity:0;
+}
+@keyframes slideUp {
+  0%{opacity:0;transform:translateY(30px);}
+  100%{opacity:1;transform:translateY(0);}
+}
+.btn {
+  padding:12px 28px;
+  background:#00bfff;
+  color:#000;
+  font-weight:bold;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+  transition:0.3s;
+  text-decoration:none;
+}
+.btn:hover {background:#0096cc; transform:scale(1.05);}
+
+/* Skills */
+.skills, .projects, .contact {
+  max-width:1000px;
+  width:100%;
+  margin:auto;
+  text-align:center;
+}
+.skills h3, .projects h3, .contact h3 {
+  font-size:28px;
+  margin-bottom:15px;
+  color:#00bfff;
+}
+.skill-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+}
+.skill-item {
+  background:rgba(255,255,255,0.05);
+  padding:12px 20px;
+  border-radius:15px;
+  font-weight:500;
+  transition:0.3s;
+}
+.skill-item:hover {
+  background:#00bfff;
+  color:#000;
+  transform:scale(1.1);
+}
+
+/* Projects */
+.project-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:15px;
+}
+.project-item {
+  background:rgba(255,255,255,0.05);
+  padding:15px;
+  border-radius:15px;
+  transition:0.4s;
+  overflow:hidden;
+}
+.project-item:hover {
+  background:rgba(0,191,255,0.2);
+  transform:scale(1.05) rotateZ(1deg);
+}
+.project-tags {
+  margin-top:8px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  justify-content:center;
+}
+.project-tag {
+  background:#00bfff;
+  color:#000;
+  padding:4px 10px;
+  border-radius:12px;
+  font-size:12px;
+  font-weight:500;
+}
+
+/* Contact */
+.contact a {color:#00bfff; text-decoration:none;}
+.contact a:hover {text-decoration:underline;}
+.resume-btn {margin-top:10px; display:inline-block;}
+
+/* Footer */
+footer {
+  text-align:center;
+  padding:15px;
+  background:rgba(10,10,15,0.85);
+  color:#e0e0e0;
+}
+
+/* ==== Rainy Window Animation ==== */
+.rainy-bg {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  z-index:-1;
+  background: rgba(255,255,255,0.02);
+  backdrop-filter: blur(3px);
+}
+
+.drop {
+  position: absolute;
+  width: 2px;
+  height: 80px;
+  background: rgba(255,255,255,0.2);
+  filter: blur(1px);
+  bottom: 100%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 0.2;
+  }
+  10% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Water blur spots (bokeh effect) */
+.blur-drop {
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.08);
+  backdrop-filter: blur(8px);
+  animation:float 20s linear infinite;
+}
+@keyframes float {
+  0%{transform:translateY(0) translateX(0);}
+  50%{transform:translateY(-50px) translateX(50px);}
+  100%{transform:translateY(0) translateX(0);}
+}
+
+/* Typing effect */
+.typing {
+  border-right: .15em solid #00bfff;
+  white-space:nowrap;
+  overflow:hidden;
+  font-weight:700;
+}
+</style>
+</head>
+<body>
+
+<!-- Rainy Background -->
+<div class="rainy-bg" id="rainy-bg"></div>
+
+<header>
+  <h1>Abhishek Sharma</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about" class="intro" data-aos="fade-up">
+  <h2>Hello, I'm <span class="typing" id="typing"></span></h2>
+  <p>I am a Cloud Computing Diploma certified professional with a Bachelor's in Computer Science from India. Skilled in Python, AWS, and Azure. I love building cloud solutions and projects that solve real-world problems. Welcome to my portfolio!</p>
+  <a href="#contact" class="btn animate__animated animate__pulse animate__infinite">Contact Me</a>
+</section>
+
+<section id="skills" class="skills" data-aos="fade-right">
+  <h3>My Skills</h3>
+  <div class="skill-list">
+    <div class="skill-item">Python</div>
+    <div class="skill-item">AWS</div>
+    <div class="skill-item">Azure</div>
+    <div class="skill-item">Cloud Computing</div>
+    <div class="skill-item">Web Development</div>
+  </div>
+</section>
+
+<section id="projects" class="projects" data-aos="fade-left">
+  <h3>Projects</h3>
+  <div class="project-grid">
+    <div class="project-item" data-aos="zoom-in">
+      <h4>Cloud Cost Optimizer</h4>
+      <p>A Python + AWS project that analyzes AWS usage and suggests cost-saving strategies.</p>
+      <div class="project-tags"><div class="project-tag">Python</div><div class="project-tag">AWS</div><div class="project-tag">Cloud</div></div>
+    </div>
+    <div class="project-item" data-aos="zoom-in">
+      <h4>Web Portfolio</h4>
+      <p>Interactive portfolio website built with HTML, CSS, and JS, showcasing skills and projects.</p>
+      <div class="project-tags"><div class="project-tag">HTML</div><div class="project-tag">CSS</div><div class="project-tag">JS</div></div>
+    </div>
+    <div class="project-item" data-aos="zoom-in">
+      <h4>Cloud Monitoring Tool</h4>
+      <p>Python script using AWS CloudWatch API to monitor cloud resources and generate alerts.</p>
+      <div class="project-tags"><div class="project-tag">Python</div><div class="project-tag">AWS</div><div class="project-tag">Automation</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" data-aos="fade-up">
+  <h3>Contact Me</h3>
+  <p>Email: <a href="mailto:abhisheksharmadhuri@gmail.com">abhisheksharmadhuri@gmail.com</a></p>
+  <a href="Abhishek_Resume.pdf" class="btn resume-btn" download>Download Resume</a>
+</section>
+
+<footer>&copy; 2025 Abhishek Sharma. All rights reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+AOS.init({ duration:1000, once:true });
+
+// Typing effect
+const text = "Abhishek Sharma";
+let i=0;
+const speed=150;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter,speed);
+  }
+}
+
+// Rain + Blur effect
+function createRain() {
+  const rain = document.getElementById("rainy-bg");
+  const totalDrops = 100;
+
+  for (let i=0; i<totalDrops; i++) {
+    const drop = document.createElement("div");
+    drop.classList.add("drop");
+    drop.style.left = Math.random() * 100 + "vw";
+    drop.style.animationDuration = (Math.random() * 0.7 + 0.5) + "s";
+    drop.style.opacity = Math.random();
+    rain.appendChild(drop);
+  }
+
+  // Add few blur drops (window spots)
+  for (let i=0; i<10; i++) {
+    const blur = document.createElement("div");
+    blur.classList.add("blur-drop");
+    blur.style.width = blur.style.height = Math.random()*80 + 40 + "px";
+    blur.style.top = Math.random()*100 + "vh";
+    blur.style.left = Math.random()*100 + "vw";
+    blur.style.animationDuration = (Math.random()*20+10) + "s";
+    rain.appendChild(blur);
+  }
+}
+
+window.onload = function() {
+  typeWriter();
+  createRain();
+};
+</script>
+</body>
+</html>
